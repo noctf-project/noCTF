@@ -61,7 +61,7 @@ cleanup() {
     kill "$LOG_PID" 2>/dev/null || true
     wait "$LOG_PID" 2>/dev/null || true
   fi
-  "${COMPOSE[@]}" down --timeout 0 || true
+  "${COMPOSE[@]}" down --timeout 0 -v || true
   if [[ -n "$TEMP_BASE_COMPOSE" ]]; then
     rm -f "$TEMP_BASE_COMPOSE"
   fi
